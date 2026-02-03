@@ -1,0 +1,219 @@
+/* ========================
+   Custom Tailwind Styles
+   ======================== */
+
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #9333ea;
+    --success-color: #16a34a;
+    --warning-color: #ea580c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* ========================
+   Navigation Styles
+   ======================== */
+
+nav {
+    backdrop-filter: blur(10px);
+    background-color: rgba(255, 255, 255, 0.95);
+}
+
+nav a {
+    position: relative;
+    font-weight: 500;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(to right, #2563eb, #9333ea);
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* ========================
+   Section Animations
+   ======================== */
+
+section {
+    opacity: 0;
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+section:nth-of-type(1) { animation-delay: 0.1s; }
+section:nth-of-type(2) { animation-delay: 0.2s; }
+section:nth-of-type(3) { animation-delay: 0.3s; }
+section:nth-of-type(4) { animation-delay: 0.4s; }
+section:nth-of-type(5) { animation-delay: 0.5s; }
+section:nth-of-type(6) { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================
+   Button Hover Effects
+   ======================== */
+
+button, a.btn {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+button::before, a.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: -1;
+}
+
+button:hover::before, a.btn:hover::before {
+    transform: translateX(0);
+}
+
+/* ========================
+   Card Hover Effects
+   ======================== */
+
+.bg-white {
+    transition: all 0.3s ease;
+}
+
+.shadow-lg {
+    transition: box-shadow 0.3s ease;
+}
+
+/* ========================
+   Progress Bar Animation
+   ======================== */
+
+.progress-bar {
+    animation: slideIn 1.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        width: 0 !important;
+    }
+}
+
+/* ========================
+   Input Styles
+   ======================== */
+
+input, textarea {
+    transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus {
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    transform: translateY(-2px);
+}
+
+/* ========================
+   Responsive Typography
+   ======================== */
+
+@media (max-width: 640px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+    h2 {
+        font-size: 1.875rem;
+    }
+    h3 {
+        font-size: 1.5rem;
+    }
+}
+
+/* ========================
+   Print Styles
+   ======================== */
+
+@media print {
+    nav, footer {
+        display: none;
+    }
+    body {
+        background: white;
+    }
+}
+
+/* ========================
+   Scrollbar Styling
+   ======================== */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #2563eb, #9333ea);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #1d4ed8, #7e22ce);
+}
+
+/* ========================
+   Accessibility
+   ======================== */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #1f2937;
+        color: #f3f4f6;
+    }
+    .bg-white {
+        background-color: #374151 !important;
+        color: #f3f4f6;
+    }
+}
